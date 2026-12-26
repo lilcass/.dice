@@ -7,16 +7,20 @@ if parent:FindFirstChild("DiceGui") then parent.DiceGui:Destroy() end
 local gui = Instance.new("ScreenGui", parent)
 gui.Name, gui.ResetOnSpawn = "DiceGui", false
 
-local b = Instance.new("TextButton", gui)
-b.Size, b.Position = UDim2.fromOffset(220, 80), UDim2.new(0.5, -110, 0.3, 0)
-b.Text = "🎲 TAP FOR RANDOM COLOR"
-b.TextColor3, b.TextStrokeTransparency = Color3.new(1, 1, 1), 0
-b.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
-b.Font, b.TextSize = Enum.Font.GothamBold, 15
-b.Active, b.Draggable = true, true
+local function style(o, y, text)
+    o.Size, o.Position = UDim2.fromOffset(220, 60), UDim2.new(0.5, -110, 0.3, y)
+    o.Text, o.Font, o.TextSize = text, Enum.Font.GothamBold, 18
+    o.TextColor3, o.TextStrokeTransparency = Color3.new(1, 1, 1), 0
+    o.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+    o.Parent = gui
+    return o
+end
 
-b.Activated:Connect(function()
+local result = style(Instance.new("TextLabel"), 0, "???")
+local button = style(Instance.new("TextButton"), 65, "PICK RANDOM COLOR")
+
+button.MouseButton1Click:Connect(function()
     local n = names[math.random(#names)]
-    b.Text = "GUESS: " .. n
-    b.BackgroundColor3 = Color3.fromRGB(unpack(c[n]))
+    result.Text = n
+    result.BackgroundColor3 = Color3.fromRGB(unpack(c[n]))
 end)
