@@ -62,3 +62,15 @@ end)
 local move = UIS.InputChanged:Connect(function(i)
     if drag and (i == drag or i.UserInputType == Enum.UserInputType.MouseMovement) then
         local d = i.Position - from
+        frame.Position = UDim2.new(start.X.Scale, start.X.Offset + d.X, start.Y.Scale, start.Y.Offset + d.Y)
+    end
+end)
+local stop = UIS.InputEnded:Connect(function(i)
+    if isPress(i) then drag = nil end
+end)
+
+gui.Destroying:Connect(function()
+    anim:Disconnect()
+    move:Disconnect()
+    stop:Disconnect()
+end)
