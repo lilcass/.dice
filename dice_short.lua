@@ -24,7 +24,8 @@ local keys = {}
 for i = 0, 6 do keys[i+1] = ColorSequenceKeypoint.new(i/6, Color3.fromHSV((i % 6)/6, 0.9, 1)) end
 local glow = new("UIGradient", {Color=ColorSequence.new(keys)}, stroke)
 
-local title = new("TextLabel", {Size=UDim2.new(1, 0, 0, 40), BackgroundTransparency=1, Text="✨🎲 RANDOM DICE 🎲✨", Font=Enum.Font.FredokaOne, TextSize=19, TextColor3=white, Active=true}, frame)
+local title = new("TextLabel", {Size=UDim2.new(1, -16, 0, 28), Position=UDim2.fromOffset(8, 2), BackgroundTransparency=1, Text="✨ Cass's Dice Color Predictor ✨", Font=Enum.Font.FredokaOne, TextScaled=true, TextColor3=white, Active=true}, frame)
+new("TextLabel", {Size=UDim2.new(1, 0, 0, 14), Position=UDim2.fromOffset(0, 29), BackgroundTransparency=1, Text="random guess, just for fun", Font=Enum.Font.Gotham, TextSize=12, TextColor3=white}, frame)
 local result = new("TextLabel", {Size=UDim2.new(1, -24, 0, 80), Position=UDim2.fromOffset(12, 45), BackgroundColor3=Color3.fromRGB(45, 40, 70), Text="???", Font=Enum.Font.FredokaOne, TextSize=36, TextColor3=white, TextStrokeTransparency=0}, frame)
 round(result, 12)
 local button = new("TextButton", {Size=UDim2.new(1, -24, 0, 50), Position=UDim2.fromOffset(12, 137), BackgroundColor3=Color3.fromRGB(255, 45, 150), Text="🔥 ROLL 🔥", Font=Enum.Font.FredokaOne, TextSize=22, TextColor3=white, TextStrokeTransparency=0}, frame)
